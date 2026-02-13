@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Appoinment</title>
+    <style>
+        h1{
+            background-color: white;
+            color: rgb(0, 15, 174);
+            text-align: justify;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;  
+            height: 550px;          
+            margin: 0;    
+        }
+fieldset{
+    width: 50%;
+    border-radius: 5px;
+    padding: 20px;
+}
+  button{
+    background-color: red;
+    color: white;
+  }
+    </style>
+</head>
+<body>
+    <fieldset style="background-color: brown;">
+    <h1 style="text-align: center; border-radius: 25px;">Hospital Appoinment Booking Form</h1>
+    <p style="color: rgb(255, 255, 255); text-align: center;">Appoin and fill your form for consulating a doctor</p>
+</fieldset>
+<fieldset>
+    <p style="color: red; text-align: center;"><b>हस्पिटल अपॉइन्टमेन्ट बुकिंग फारम</b></p>
+    <label>Patient Name (रोगीको नाम):</label>
+    <input type="text" name="Kshitiz_Timsina" id="name"><br><br>
+    <label>age (उमेर):</label>
+    <input type="number" name="Kshitiz_Timsina" id="age"><br><br>
+    <label>Phone Number (फोन नम्बर):</label>
+    <input type="text" name="Kshitiz_Timsina" id="phone"><br><br>
+    <label>Department (विभाग):</label>
+    <select name="Department" id="Department">
+        <option>Select Department</option>
+        <option>Physiotherapist (फिजियोथेरापिस्ट)</option>
+         <option>Psychologist (मनोचिकित्सक)</option>
+          <option>Physician (फिजिसियन)</option>
+           <option>Gyenocologist (गाइनोकोलजिस्ट)</option>
+            <option>Surgeon (सर्जन)</option>
+    </select><br><br>
+    <label>Appoinment Date (अपॉइन्टमेन्ट मिति):</label>
+    <input type="date" name="Kshitiz_Timsina" id="date"><br><br>
+    <label>Time Slot (समय):</label>
+    <input type="time" name="Kshitiz_Timsina" id="time"> <br><br>
+
+    <button type="button" name="button" id="button">Submit</button>
+    <div id="message-container"></div>   
+</fieldset>
+    <script>
+        document.getElementById('button').addEventListener('click', validateForm);
+
+        function validateForm(event) {
+            event.preventDefault(); 
+
+            const messageContainer = document.getElementById('message-container');
+            messageContainer.innerHTML = '';
+
+            const name = document.getElementById('name').value.trim();
+            const age = document.getElementById('age').value;
+            const phone = document.getElementById('phone').value.trim();
+            const department = document.getElementById('Department').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            const namePattern = /^[A-Za-z\s]+$/;
+            if (!name || !namePattern.test(name)) {
+                showMessage('Please enter a valid name (letters only).');
+                return;
+            }
+
+            if (age <= 0 || isNaN(age)) {
+                showMessage('Please enter a valid age greater than 0.');
+                return;
+            }
+
+            const phonePattern = /^(98|97)\d{8}$/;
+            if (!phone || !phonePattern.test(phone)) {
+                showMessage('Please enter a valid phone number (10 digits, starting with 98 or 97).');
+                return;
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+            if (date < today) {
+                showMessage('Please choose a valid appointment date (cannot be in the past).');
+                return;
+            }
+
+            
+            if (!department) {
+                showMessage('Please select a department.');
+                return;
+            }
+
+            if (!time) {
+                showMessage('Please select a time slot.');
+                return;
+            }
+
+            const successMessage = `Appointment booked successfully for ${name}.\n\nDetails:\nAge: ${age}\nPhone: ${phone}\nDepartment: ${department}\nDate: ${date}\nTime: ${time}`;
+            showMessage(successMessage, true);
+        }
+
+        function showMessage(message, isSuccess = false) {
+            const messageContainer = document.getElementById('message-container');
+            messageContainer.textContent = message;
+            if (isSuccess) {
+                messageContainer.classList.add('success-message');
+            } else {
+                messageContainer.classList.remove('success-message');
+            }
+        }
+    </script>
+</body>
+</html>

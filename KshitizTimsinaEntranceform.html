@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+	fieldset{
+        background-color: aliceblue;
+        color: black;
+        width: 60%;
+ }
+</style>
+</head>
+<body>
+<header>
+    <fieldset>
+<h1 style="text-align: center;"> KSHITIZ ENTRANCE INSTITUTE</h1>
+<p style="size: 15; text-align: center;">Beyond the Horizon, Towards Your Success</p>
+</header>
+<form>
+	<fieldset>
+		<legend>Please Fill Your Form</legend>
+        <br>
+
+	<label <li>First Name (पहिलो नाम):</label>
+<input type="text" name="Kshitiz_Timsina" id="firstname">
+
+</li>
+<br>
+<br>
+<label>Middle Name (मध्य नाम):</label>
+<input type="text" name="Kshitiz_Timsina" id="middlename">
+
+<br>
+<br>
+<label>Last Name (अन्तिम नाम):</label>
+<input type="text" name="Kshitiz_Timsina" id="lastname"> 
+<br>
+<br>
+
+<label> Date of Birth (जन्म मिति):</label>
+<input type="date" name="Kshitiz_Timsina" id="dateofbirth">
+<br>
+<br>
+
+<label>Age (उमेर):</label>
+<input type="number" id="number">
+<br>
+<br>
+
+<label>Phone Number (फोन नम्बर):</label>
+<input type="number" name="Kshitiz_Timsina" id="phone">
+<br>
+<br>
+
+<label> Email Address (इमेल):</label>
+<input type="text" size="20" id="Email">
+<br>
+<br>
+<br>
+
+<legend><b>PLEASE CHOOSE YOUR GENDER (कृपया आफ्नो लिङ्ग छान्नुहोस्)</b></legend>
+<br>
+<ul>
+<li><label>Male (पुरुष)</label>
+<input type="radio" name="gender" value="Male"></li><br>
+<li><label>Female (महिला)</label>
+<input type="radio" name="gender" value="Female"></li><br>
+<li><label>Rather not say (बरु भन्नु हुँदैन)</label>
+<input type="radio" name="gender" value="Rathernotsay"></li>
+</ul>
+<br><br>
+
+
+<legend><b>CHOOSE YOUR EXAM STREAM (आफ्नो परीक्षा स्ट्रिम छान्नुहोस्)</b></legend>
+<br>
+<label>Please drop-down this below</label>
+<br> 
+<br>
+<select id="stream">
+    <option value="">Select Stream</option>
+    <option>Science</option>
+    <option>Management</option>
+    <option>B-Tech</option>
+    <option>BA</option>
+</select>
+<br>
+<input type="checkbox" id="agree">
+<label>I agree to the terms and conditions</label>
+<br><br>
+
+
+<br>
+<br>
+<p id="successMessage" style="color: green; font-weight: bold; text-align: center;"></p>
+
+<input type="submit" name="submit">
+</fieldset>
+</form>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.querySelector("form");
+
+    const firstname = document.getElementById("firstname");
+    const middlename = document.getElementById("middlename");
+    const lastname = document.getElementById("lastname");
+    const dob = document.getElementById("dateofbirth");
+    const age = document.getElementById("number");
+    const phone = document.getElementById("phone");
+    const email = document.getElementById("Email");
+    const gender = document.getElementsByName("gender");
+    const stream = document.getElementById("stream");
+    const agree = document.getElementById("agree");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault(); 
+        successMessage.textContent = "";
+
+        const namePattern = /^[A-Za-z]+$/;
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        const phonePattern = /^(98|97)\d{8}$/;
+
+        if (firstname.value.trim() === "" || !namePattern.test(firstname.value)) {
+            alert("First name is required and must contain only letters.");
+            return;
+        }
+
+        if (middlename.value.trim() === "" || !namePattern.test(middlename.value)) {
+            alert("Middle name is required and must contain only letters.");
+            return;
+        }
+
+        if (lastname.value.trim() === "" || !namePattern.test(lastname.value)) {
+            alert("Last name is required and must contain only letters.");
+            return;
+        }
+
+        if (dob.value === "") {
+            alert("Date of Birth is required.");
+            return;
+        }
+
+        if (age.value === "" || age.value < 16 || age.value > 30) {
+            alert("Age must be between 16 and 30.");
+            return;
+        }
+
+        if (!phonePattern.test(phone.value)) {
+            alert("Phone number must be 10 digits and start with 98 or 97.");
+            return;
+        }
+
+        if (email.value.trim() === "" || !emailPattern.test(email.value)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        let genderSelected = false;
+        for (let i = 0; i < gender.length; i++) {
+            if (gender[i].checked) {
+                genderSelected = true;
+                break;
+            }
+        }
+
+        if (!genderSelected) {
+            alert("Please select your gender.");
+            return;
+        }
+
+        if (stream.value === "") {
+            alert("Please select your exam stream.");
+            return;
+        }
+
+        if (!agree.checked) {
+            alert("You must agree to the terms and conditions.");
+            return;
+        }
+
+        successMessage.textContent = "Form Submitted Successfully! Page will refresh in 5 seconds...";
+
+        setTimeout(function () {
+            location.reload();
+        }, 5000);
+
+    });
+
+});
+</script>
+
+</body>
+</html>

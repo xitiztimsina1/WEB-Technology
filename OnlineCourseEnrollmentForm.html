@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Course</title>
+    <style>
+        fieldset{
+            margin: 5px;
+            width: 70%;
+            align-items: center;
+            border-radius: 5%;
+            text-align: justify;
+        }
+        fieldset{
+            background-color: rgb(255, 255, 255);
+            width: 70%;
+            
+        }
+        h1{
+            color: rgb(111, 218, 17);
+            text-align: center;
+        }
+        body{
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <fieldset style="width: 60%;">
+    
+        <h1>Online Course Form</h1>
+        <h2 style="text-align: center;">Unlock Your Potential</h2>
+        <p style="text-align: center;">Please fill your form to access our online course</p>
+<fieldset style="width: 95%;">
+    <h2 style="background-color: green;color: rgb(255, 255, 255); text-align: center;">PLEASE FILL YOUR FORM</h2>
+        <label>1. Student Name:</label>
+        <input type="text" name="Kshitiz_Timsina" id="Kshitiz_Timsina">
+        <br><br>
+        <label>2. Email Address:</label>
+        <input type="text" name="Kshitiz_Timsina" id="Kshitiz_Timsina">
+        <br><br>
+        <label>3. Course Name:</label>
+       <select name="Course" id="course">
+    <option value="">Select Course</option>
+    <option>Web development</option>
+    <option>Software development</option>
+    <option>Ethical Hacking</option>
+</select>
+        <br><br>
+        <label>4. Mode of Study:</label><br>
+        <input type="radio" name="study" value="Online">Online
+        <input type="radio" name="study" value="Offline">Offline
+        <br><br>
+        <label>5. Previous Experience:</label> <br>
+        <input type="radio" name="Experience" value="Yes">Yes
+        <input type="radio" name="Experience" value="No">No
+        
+        <label>Experience Details</label>
+        <p>Please tell your Experience Details if you had any course before</p>
+        <textarea name="Kshitiz_Timsina" id="Kshitiz_Timsina"></textarea>
+        <br><br>
+        <button id="submit" name="button">SUBMIT</button>
+        <p id="successMessage" style="color: green; font-weight: bold; text-align: center;"></p>
+
+    </fieldset>
+    </fieldset>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const submitBtn = document.getElementById("submit");
+    const nameInput = document.getElementById("Student");
+    const emailInput = document.getElementById("email");
+    const courseSelect = document.getElementById("course");
+    const studyRadios = document.getElementsByName("study");
+    const experienceRadios = document.getElementsByName("Experience");
+    const detailsTextarea = document.getElementById("Details");
+    const successMessage = document.getElementById("successMessage");
+
+    detailsTextarea.style.display = "none";
+
+
+    experienceRadios.forEach(radio => {
+        radio.addEventListener("change", function () {
+            if (this.value === "Yes") {
+                detailsTextarea.style.display = "block";
+            } else {
+                detailsTextarea.style.display = "none";
+                detailsTextarea.value = "";
+            }
+        });
+    });
+
+    submitBtn.addEventListener("click", function (event) {
+
+        event.preventDefault();
+        successMessage.textContent = ""; 
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        if (nameInput.value.trim() === "") {
+            alert("Student Name is required.");
+            return;
+        }
+
+        if (emailInput.value.trim() === "") {
+            alert("Email is required.");
+            return;
+        }
+
+        if (!emailPattern.test(emailInput.value.trim())) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+
+        if (courseSelect.value === "") {
+            alert("Please select a course.");
+            return;
+        }
+
+
+        let studySelected = false;
+        for (let i = 0; i < studyRadios.length; i++) {
+            if (studyRadios[i].checked) {
+                studySelected = true;
+                break;
+            }
+        }
+
+        if (!studySelected) {
+            alert("Please select mode of study.");
+            return;
+        }
+
+        let experienceSelected = "";
+        for (let i = 0; i < experienceRadios.length; i++) {
+            if (experienceRadios[i].checked) {
+                experienceSelected = experienceRadios[i].value;
+                break;
+            }
+        }
+
+        if (experienceSelected === "") {
+            alert("Please select previous experience.");
+            return;
+        }
+
+        if (experienceSelected === "Yes" && detailsTextarea.value.trim() === "") {
+            alert("Please enter your experience details.");
+            return;
+        }
+
+        successMessage.textContent = "Form Submitted Successfully!";
+        
+        
+        nameInput.value = "";
+        emailInput.value = "";
+        courseSelect.value = "";
+        detailsTextarea.value = "";
+        detailsTextarea.style.display = "none";
+        studyRadios.forEach(radio => radio.checked = false);
+        experienceRadios.forEach(radio => radio.checked = false);
+
+    });
+
+});
+</script>
+
+
+</body>
+</html>

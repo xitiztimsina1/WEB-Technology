@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marksheet Generator</title>
+    <style>
+        body {
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            background-color: blue;
+            color: white;
+            width: 100%;
+            padding-bottom: 5%;
+            text-align: center;
+            text-decoration: double;
+        }
+        input{
+            width: 500px;
+            height: 100%;
+            padding-bottom: 5%;
+        }
+        h1{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <fieldset>
+    <div class="container">
+    <h1 style="color: blue;">Student Marksheet Generator</h1>
+
+    <label><b>Student Name:</b></label> <br><br>
+    <input type="text" name="Kshitiz_Timsina" id="name" height="100">
+<br>
+<br>
+    <label><b>Roll Number:</b></label> <br><br>
+    <input type="number" name="Roll No.:" id="Rollno" width="45%">
+<br>
+<br>
+    <label for="marks"><b>Marks in English:</b></label> <br><br>
+    <input type="number" name="Kshitiz_Timsina" id="english">
+<br>
+<br>
+    <label for="marks"><b>Marks in Math: </b></label><br><br>
+    <input type="number" name="Kshitiz_Timsina" id="math">
+<br>
+<br>
+    <label for="marks"><b>Marks in Science:</b></label> <br><br>
+    <input type="number" id="science">
+<br><br>
+</div>
+
+<button onclick="generateMarksheet()"><b>Generate Marksheet</b></button> <br><br>
+<fieldset>
+    <legend><b>CALCULATIONS</b></legend>
+
+    <p><b>Total Marks Obtained:</b> <span id="totalMarks"></span></p>
+    <p><b>Percentage:</b> <span id="percentage"></span></p>
+    <p><b>Result:</b> <span id="result"></span></p>
+    <p><b>Grade:</b> <span id="grade"></span></p>
+</fieldset>
+
+<script>
+function generateMarksheet(){
+
+    let name = document.getElementById("name").value.trim();
+    let roll = document.getElementById("Rollno").value.trim();
+    let english = parseFloat(document.getElementById("english").value);
+    let math = parseFloat(document.getElementById("math").value);
+    let science = parseFloat(document.getElementById("science").value);
+
+    if(name === "" || roll === "" || 
+       isNaN(english) || isNaN(math) || isNaN(science)){
+        alert("All fields are required!");
+        return;
+    }
+
+    if(english < 0 || english > 100 ||
+       math < 0 || math > 100 ||
+       science < 0 || science > 100){
+        alert("Marks must be between 0 and 100!");
+        return;
+    }
+
+    let total = english + math + science;
+    let percentage = (total / 300) * 100;
+
+    let result;
+    if(english >= 40 && math >= 40 && science >= 40){
+        result = "Pass";
+    } else {
+        result = "Fail";
+    }
+
+    let grade;
+    if(percentage >= 80){
+        grade = "A";
+    } else if(percentage >= 60){
+        grade = "B";
+    } else if(percentage >= 40){
+        grade = "C";
+    } else {
+        grade = "Fail";
+    }
+
+    // Display results inside fieldset
+    document.getElementById("totalMarks").innerText = total;
+    document.getElementById("percentage").innerText = percentage.toFixed(2) + "%";
+    document.getElementById("result").innerText = result;
+    document.getElementById("grade").innerText = grade;
+}
+</script>
+
+
+</body>
+</html>

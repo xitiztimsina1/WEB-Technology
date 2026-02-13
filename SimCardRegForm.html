@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: #0A3D62;
+        }
+       fieldset{
+    width:40%;
+    margin:auto;
+    background-color:#7fcdef;
+    padding:20px;
+    border-radius:5px;
+}
+        
+        h1{
+            text-align: center;
+            color: rgb(0, 0, 0);
+            background-color: rgb(255, 255, 255);
+        }
+        h2{
+            background-color: white;
+            color: black;
+        }
+        p{
+            background-color: white;
+            color: black;
+        }
+        .label{
+            text-align: left;
+        }
+        ul{
+            text-align: left;
+        }
+        img{
+            align-items: right;
+        }
+    </style>
+</head>
+<body>
+    <fieldset>
+    <h1>SIM CARD REGISTRATION FORM</h1>
+    <h2 style="color: rgb(0, 0, 0); text-align: center;">Welcome to Nepal Telecom</h2>
+    <p style="color: black; text-align: center;">Welcme new Users</p>
+    <p style="color: black; text-align: center;">Please fill your form</p>
+
+    <form id="simForm">
+
+
+<label>1. Full Name:</label><br>
+<input type="text" name="Kshitiz_Timsina" id="fullname"><br>
+<span class="error" id="nameError"></span><br>
+
+<label>2. Citizenship No.:</label><br>
+<input type="text" name="Kshitiz_Timsina" id="citizenship"><br>
+<span class="error" id="citizenError"></span><br>
+
+<label>3. Date of Birth:</label><br>
+<input type="date" id="dob"><br>
+<span class="error" id="ageError"></span><br>
+
+<label>4. SIM Type:</label><br>
+<input type="radio" name="sim" value="Prepaid"> Prepaid
+<input type="radio" name="sim" value="Postpaid"> Postpaid
+<br>
+<span class="error" id="simError"></span><br>
+
+<label>5. Nationality:</label>
+<select>
+    <option>Nepali</option>
+    <option>Indian</option>
+    <option>Bangladeshi</option>
+    <option>Pakistani</option>
+    <option>Others</option>
+</select>
+<br><br>
+
+<input type="checkbox" id="terms">
+<label>Accept Terms & Conditions</label>
+<br>
+<span class="error" id="termsError"></span><br><br>
+
+<button type="submit">Submit</button>
+
+<p id="successMessage" class="success"></p>
+<br><br>
+<div class="form-right">
+        <img src="https://gigago.com/wp-content/uploads/2024/11/nepal-telecom-sim-card-67340c641b018.jpg" 
+        width="250px">
+    </div>
+</fieldset>
+</form>
+</fieldset>
+    </form>
+<br>
+<br>
+<script>
+document.getElementById("simForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let name = document.getElementById("fullname").value.trim();
+    let citizenship = document.getElementById("citizenship").value.trim();
+    let dob = document.getElementById("dob").value;
+    let sim = document.querySelector('input[name="sim"]:checked');
+    let terms = document.getElementById("terms").checked;
+
+    let isValid = true;
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("citizenError").innerText = "";
+    document.getElementById("ageError").innerText = "";
+    document.getElementById("simError").innerText = "";
+    document.getElementById("termsError").innerText = "";
+    document.getElementById("successMessage").innerText = "";
+
+
+    let namePattern = /^[A-Za-z\s]+$/;
+    if(!namePattern.test(name)){
+        document.getElementById("nameError").innerText = "Name must contain only letters.";
+        isValid = false;
+    }
+
+
+    if(citizenship.length < 10){
+        document.getElementById("citizenError").innerText = "Citizenship number must be at least 10 characters.";
+        isValid = false;
+    }
+
+
+    if(dob === ""){
+        document.getElementById("ageError").innerText = "Please enter your date of birth.";
+        isValid = false;
+    } else {
+        let birthDate = new Date(dob);
+        let today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        let monthDiff = today.getMonth() - birthDate.getMonth();
+
+        if(monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())){
+            age--;
+        }
+
+        if(age < 18){
+            document.getElementById("ageError").innerText = "Age must be 18 or above.";
+            isValid = false;
+        }
+    }
+
+
+    if(!sim){
+        document.getElementById("simError").innerText = "Please select one SIM type.";
+        isValid = false;
+    }
+
+
+    if(!terms){
+        document.getElementById("termsError").innerText = "You must accept the Terms & Conditions.";
+        isValid = false;
+    }
+
+    if(isValid){
+        document.getElementById("successMessage").innerText = "Form submitted successfully!";
+    }
+
+});
+</script>
+
+   
+</fieldset>
+</body>
+</html>
